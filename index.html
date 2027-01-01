@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><title>بستاني</title>
+<style>
+:root{--b1:#10302b;--b2:#1f5146;--card:#ffffff14;--tx:#f4f1e6;--ac:#f2b84b;--ff:Tahoma,sans-serif;--fs:16px}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;min-height:100vh;display:flex;background:linear-gradient(160deg,var(--b1),var(--b2)) fixed;color:var(--tx);font-family:var(--ff)}
+nav{width:13rem;padding:1rem;background:#0003;flex:none}
+nav button{display:block;width:100%;text-align:start;background:none}
+main{flex:1;padding:1.5rem;max-width:60rem;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:.6rem;padding:.55rem .8rem;background:var(--card)}
+button{cursor:pointer}option{color:#000}
+.on,.main{background:var(--ac)!important;color:#1b1b1b}
+.card{background:var(--card);border-radius:1rem;padding:1rem;margin:.6rem 0}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem}
+b.big{display:block;font-size:2rem;color:var(--ac)}
+progress{width:100%;accent-color:var(--ac)}
+.garden{font-size:2rem;line-height:1.6;border-bottom:6px solid var(--ac);min-height:4rem}
+.done{text-decoration:line-through;opacity:.6}
+input[type=color]{width:4rem;height:2.6rem;padding:.2rem}
+@media(max-width:700px){body{display:block}nav{width:auto;display:flex;overflow-x:auto}nav button{width:auto;white-space:nowrap}nav h2{display:none}main{padding:1rem}}
+button{transition:transform .15s}button:hover{transform:translateY(-2px)}button:active{transform:scale(.9)}
+main>.card,main>.grid{animation:in .35s both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.fx{position:fixed;pointer-events:none;z-index:9}.ring{border:3px solid var(--ac);border-radius:50%;width:30px;height:30px;margin:-15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background-size:cover;background-position:center}
+nav{background:radial-gradient(ellipse 7px 5px,#dca85e40 60%,#0000 70%) 0 0/37px 29px,radial-gradient(ellipse 5px 7px,#dca85e30 60%,#0000 70%) 17px 13px/43px 47px,#000a}
+h1{font-size:2.6rem;letter-spacing:.03em;border-bottom:1px solid var(--ac)}.card{border:1px solid #dca85e44;box-shadow:0 0 18px #dca85e18}
+body::before,body::after{position:fixed;pointer-events:none;z-index:-1;font-size:9rem;filter:sepia(.7) drop-shadow(0 0 25px #ffcf7a)}
+body::before{content:'🌺';top:-2rem;left:-1rem;opacity:.55}body::after{content:'🐆';bottom:0;left:1rem;opacity:.3}
+.verse{text-align:center;font-size:1.4rem;line-height:2}
+</style></head><body>
+<nav></nav><main></main>
+<script>
+const P={home:'☀️ النهاردة',habits:'🌱 العادات',tasks:'✅ المهام',growth:'📈 التطوير',courses:'🎓 الكورسات',books:'📚 الكتب',media:'🎬 أفلام وفيديوهات',money:'💰 الفلوس',dreams:'🌙 الأحلام',review:'📝 المراجعة',garden:'🌳 الجنينة',pray:'🕌 الصلاة',azkar:'📿 الأذكار',set:'⚙️ الإعدادات'};
+const F={habits:['اسم العادة'],tasks:['المهمة',['الجانب','الشغل','الدين','الصحة','العيلة','التعلّم'],'@date'],growth:['مهارة بتطورها'],courses:['اسم الكورس'],books:['اسم الكتاب'],media:['اسم أو لينك',['النوع','فيديو','فيلم','مسلسل','بودكاست']],money:['صرفت/جالك في إيه','#المبلغ',['الحركة','مصروف','دخل']],dreams:['حلمك'],review:['يومك كان عامل إزاي؟']};
+const BAR=['growth','courses','books','dreams'];
+const DEF={b1:'#000000',b2:'#24100d',card:'#3b211b',tx:'#ffe1bd',ac:'#dca85e',ff:"'Times New Roman', serif",th:'1',img:'',fs:'16',name:'',lang:'ar',fx:'✨',snd:'1',lat:'30.04',lon:'31.24'};
+let D={s:{...DEF},points:0};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('bostany')||'{}'))}catch(e){}
+Object.keys(F).forEach(k=>D[k]=D[k]||[]);
+const K="النهاردة|العادات|المهام|التطوير|الكورسات|الكتب|أفلام وفيديوهات|الفلوس|الأحلام|المراجعة|الجنينة|الإعدادات|الصلاة|الأذكار|بستاني|أهلاً|عادات النهاردة|فاضل معاك|مهام مستنياكي|جنيه|النقط|إضافة|حذف|متأكدة|تمت|تمت النهاردة|يوم|لسه مفيش حاجة هنا. ضيفي أول واحدة من فوق|اسم العادة|المهمة|مهارة بتطورها|اسم الكورس|اسم الكتاب|اسم أو لينك|صرفت/جالك في إيه|المبلغ|حلمك|يومك كان عامل إزاي|الشغل|الدين|الصحة|العيلة|التعلّم|فيديو|فيلم|مسلسل|بودكاست|مصروف|دخل|اللغة|اسمك|لون الخلفية الأول|لون الخلفية التاني|لون المربعات|لون الخط|لون الأزرار|نوع الخط|حجم الخط|رجّعي الألوان الأصلية|حفظ نسخة احتياطية|استرجاع نسخة|خط العرض|خط الطول|الفجر|الشروق|الظهر|العصر|المغرب|العشاء|صليت|الصباح|المساء|بعد الصلاة".split('|'),TR={"en": "Today|Habits|Tasks|Growth|Courses|Books|Films & videos|Money|Dreams|Review|Garden|Settings|Prayer|Adhkar|My Garden|Hello|Today's habits|Money left|Pending tasks|EGP|Points|Add|Delete|Sure|Done|Done today|days|Nothing here yet. Add the first one above|Habit name|Task|Skill you are building|Course name|Book name|Name or link|Spent / received on|Amount|Your dream|How was your day|Work|Faith|Health|Family|Learning|Video|Film|Series|Podcast|Expense|Income|Language|Your name|Background color 1|Background color 2|Box color|Text color|Button color|Font|Font size|Reset colors|Save backup|Restore backup|Latitude|Longitude|Fajr|Sunrise|Dhuhr|Asr|Maghrib|Isha|Prayed|Morning|Evening|After prayer", "fr": "Aujourd'hui|Habitudes|Tâches|Progrès|Cours|Livres|Films et vidéos|Argent|Rêves|Bilan|Jardin|Réglages|Prière|Invocations|Mon jardin|Bonjour|Habitudes du jour|Solde|Tâches en attente|EGP|Points|Ajouter|Supprimer|Sûr|Fait|Fait aujourd'hui|jours|Rien ici. Ajoutez le premier ci-dessus|Habitude|Tâche|Compétence|Nom du cours|Titre du livre|Nom ou lien|Dépense / revenu|Montant|Votre rêve|Comment était votre journée|Travail|Religion|Santé|Famille|Apprentissage|Vidéo|Film|Série|Podcast|Dépense|Revenu|Langue|Votre nom|Fond 1|Fond 2|Couleur des cases|Couleur du texte|Couleur des boutons|Police|Taille|Couleurs d'origine|Sauvegarder|Restaurer|Latitude|Longitude|Fajr|Lever du soleil|Dhouhr|Asr|Maghrib|Icha|Prié|Matin|Soir|Après la prière", "es": "Hoy|Hábitos|Tareas|Progreso|Cursos|Libros|Películas y vídeos|Dinero|Sueños|Repaso|Jardín|Ajustes|Oración|Adhkar|Mi jardín|Hola|Hábitos de hoy|Saldo|Tareas pendientes|EGP|Puntos|Añadir|Borrar|Seguro|Hecho|Hecho hoy|días|Aún no hay nada. Añade el primero arriba|Hábito|Tarea|Habilidad|Curso|Libro|Nombre o enlace|Gasto / ingreso|Importe|Tu sueño|Qué tal tu día|Trabajo|Religión|Salud|Familia|Aprendizaje|Vídeo|Película|Serie|Pódcast|Gasto|Ingreso|Idioma|Tu nombre|Fondo 1|Fondo 2|Color de cajas|Color del texto|Color de botones|Fuente|Tamaño|Restaurar colores|Guardar copia|Recuperar copia|Latitud|Longitud|Fayr|Amanecer|Dhuhr|Asr|Magrib|Isha|Rezado|Mañana|Tarde|Tras la oración", "de": "Heute|Gewohnheiten|Aufgaben|Fortschritt|Kurse|Bücher|Filme & Videos|Geld|Träume|Rückblick|Garten|Einstellungen|Gebet|Adhkar|Mein Garten|Hallo|Heutige Gewohnheiten|Guthaben|Offene Aufgaben|EGP|Punkte|Hinzufügen|Löschen|Sicher|Erledigt|Heute erledigt|Tage|Noch nichts da. Oben hinzufügen|Gewohnheit|Aufgabe|Fähigkeit|Kursname|Buchtitel|Name oder Link|Ausgabe / Einnahme|Betrag|Dein Traum|Wie war dein Tag|Arbeit|Religion|Gesundheit|Familie|Lernen|Video|Film|Serie|Podcast|Ausgabe|Einnahme|Sprache|Dein Name|Hintergrund 1|Hintergrund 2|Kastenfarbe|Textfarbe|Knopffarbe|Schriftart|Schriftgröße|Farben zurücksetzen|Sicherung speichern|Sicherung laden|Breitengrad|Längengrad|Fadschr|Sonnenaufgang|Dhuhr|Asr|Maghrib|Ischa|Gebetet|Morgen|Abend|Nach dem Gebet", "tr": "Bugün|Alışkanlıklar|Görevler|Gelişim|Kurslar|Kitaplar|Film ve videolar|Para|Hayaller|Değerlendirme|Bahçe|Ayarlar|Namaz|Zikirler|Bahçem|Merhaba|Bugünkü alışkanlıklar|Kalan para|Bekleyen görevler|EGP|Puan|Ekle|Sil|Emin misin|Tamam|Bugün yapıldı|gün|Henüz bir şey yok. Yukarıdan ekle|Alışkanlık|Görev|Beceri|Kurs adı|Kitap adı|Ad veya bağlantı|Harcama / gelir|Tutar|Hayalin|Günün nasıldı|İş|Din|Sağlık|Aile|Öğrenme|Video|Film|Dizi|Podcast|Gider|Gelir|Dil|Adın|Arka plan 1|Arka plan 2|Kutu rengi|Yazı rengi|Düğme rengi|Yazı tipi|Yazı boyutu|Renkleri sıfırla|Yedek al|Yedeği yükle|Enlem|Boylam|İmsak|Güneş|Öğle|İkindi|Akşam|Yatsı|Kıldım|Sabah|Akşam|Namaz sonrası", "id": "Hari ini|Kebiasaan|Tugas|Perkembangan|Kursus|Buku|Film & video|Uang|Impian|Evaluasi|Taman|Pengaturan|Salat|Zikir|Tamanku|Halo|Kebiasaan hari ini|Sisa uang|Tugas tertunda|EGP|Poin|Tambah|Hapus|Yakin|Selesai|Selesai hari ini|hari|Belum ada. Tambahkan di atas|Nama kebiasaan|Tugas|Keahlian|Nama kursus|Judul buku|Nama atau tautan|Pengeluaran / pemasukan|Jumlah|Impianmu|Bagaimana harimu|Kerja|Agama|Kesehatan|Keluarga|Belajar|Video|Film|Serial|Podcast|Pengeluaran|Pemasukan|Bahasa|Namamu|Latar 1|Latar 2|Warna kotak|Warna teks|Warna tombol|Jenis huruf|Ukuran huruf|Atur ulang warna|Simpan cadangan|Pulihkan cadangan|Lintang|Bujur|Subuh|Terbit|Zuhur|Asar|Magrib|Isya|Sudah salat|Pagi|Petang|Setelah salat", "ur": "آج|عادات|کام|ترقی|کورسز|کتابیں|فلمیں اور ویڈیوز|پیسے|خواب|جائزہ|باغ|ترتیبات|نماز|اذکار|میرا باغ|خوش آمدید|آج کی عادات|باقی رقم|باقی کام|EGP|پوائنٹس|شامل کریں|حذف|پکا|ہو گیا|آج ہو گیا|دن|ابھی کچھ نہیں۔ اوپر سے شامل کریں|عادت کا نام|کام|ہنر|کورس کا نام|کتاب کا نام|نام یا لنک|خرچ / آمدنی|رقم|آپ کا خواب|دن کیسا رہا|ملازمت|دین|صحت|خاندان|سیکھنا|ویڈیو|فلم|سیریز|پوڈکاسٹ|خرچ|آمدنی|زبان|آپ کا نام|پس منظر 1|پس منظر 2|خانوں کا رنگ|تحریر کا رنگ|بٹن کا رنگ|فونٹ|فونٹ سائز|اصل رنگ|بیک اپ محفوظ کریں|بیک اپ بحال کریں|عرض بلد|طول بلد|فجر|طلوع آفتاب|ظہر|عصر|مغرب|عشاء|پڑھ لی|صبح|شام|نماز کے بعد"};
+const LN={ar:'العربية',en:'English',fr:'Français',es:'Español',de:'Deutsch',tr:'Türkçe',id:'Indonesia',ur:'اردو'};
+function tr(root){const t=TR[D.s.lang];if(!t)return;const T=t.split('|'),f=s=>s.replace(/^([^\p{L}]*)(.*?)([^\p{L}\p{M}]*)$/su,(m,a,c,b)=>{const i=K.indexOf(c);return i<0?m:a+T[i]+b});
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('.u,script'))n.nodeValue=f(n.nodeValue);
+ root.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=f(e.placeholder))}
+function times(){const R=Math.PI/180,sin=a=>Math.sin(a*R),cos=a=>Math.cos(a*R),now=new Date(),y=now.getFullYear(),m=now.getMonth(),dd=now.getDate();
+ const d=Date.UTC(y,m,dd,12)/864e5-10957.5,g=357.529+.98560028*d,q=280.459+.98564736*d,l=q+1.915*sin(g)+.02*sin(2*g),e=23.439-36e-8*d;
+ const ra=Math.atan2(cos(e)*sin(l),cos(l))/R/15,dec=Math.asin(sin(e)*sin(l))/R,eq=((q/15-ra)%24+36)%24-12,lat=+D.s.lat;
+ const noon=12-new Date(y,m,dd,12).getTimezoneOffset()/60-D.s.lon/15-eq,H=a=>Math.acos((-sin(a)-sin(dec)*sin(lat))/(cos(dec)*cos(lat)))/R/15;
+ const asr=-Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*R)))/R;
+ return [noon-H(19.5),noon-H(.833),noon,noon+H(asr),noon+H(.833),noon+H(17.5)].map(h=>{if(isNaN(h))return '—';const x=(Math.round(h*60)+1440)%1440;return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')})}
+function pray(){const o=D.pr[day()]||{};return times().map((t,i)=>`<div class="card row"><b class="grow">${['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'][i]}</b><span>${t}</span>${i==1?'':`<button data-a="prayed" data-i="${i}" class="${o[i]?'on':''}">صليت</button>`}</div>`).join('')}
+const Z=[['الصباح',[['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',1],['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',1],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100]]],
+['المساء',[['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',1],['اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',1],['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]]],
+['بعد الصلاة',[['أَسْتَغْفِرُ اللَّهَ',3],['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',33]]]];
+function azkar(){const o=D.z[day()]||{};return Z.map(([t,l],g)=>`<h2>${t}</h2>`+l.map(([z,n],j)=>{const i=g+'-'+j,c=Math.min(o[i]||0,n);return `<div class="card row"><div class="grow u">${z}</div><button data-a="zikr" data-i="${i}" class="${c==n?'on':''}">${c} / ${n}</button></div>`}).join('')).join('')}
+if(!D.s.th)for(const k of ['b1','b2','card','tx','ac','ff','th'])D.s[k]=DEF[k];D.s={...DEF,...D.s};D.pr=D.pr||{};D.z=D.z||{};
+let page='home';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>d.toLocaleDateString('en-CA');
+function save(){try{localStorage.setItem('bostany',JSON.stringify(D))}catch(e){alert('المتصفح مش راضي يحفظ، خدي نسخة احتياطية من الإعدادات')}}
+function theme(){document.body.style.backgroundImage=D.s.img?`linear-gradient(#000a,#000a),url(${D.s.img})`:'';for(const k in DEF)if(!['name','lang','lat','lon','fx','snd','th','img'].includes(k))document.documentElement.style.setProperty('--'+k,D.s[k]+(k=='fs'?'px':''))}
+function streak(h){let d=new Date(),n=0;if(!h.days[day(d)])d.setDate(d.getDate()-1);while(h.days[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function money(){return D.money.reduce((t,x)=>t+(x.v[2]=='دخل'?1:-1)*(+x.v[1]||0),0)}
+function plants(){const n=Math.floor(D.points/3);return `<div class="garden">${'🌷🌻🌿🌳'.match(/./gu).length&&Array.from({length:Math.min(n,80)},(_,i)=>['🌷','🌻','🌿','🌳'][i%4]).join('')||'🌱'}</div><p>النقط: ${D.points}</p>`}
+function item(k,x){
+ const extra=x.v.slice(1).filter(Boolean).map(esc).join(' · ');
+ let a='',b='';
+ if(k=='habits'){const on=x.days[day()];a=`<button data-a="habit" class="${on?'on':''}">${on?'✔ تمت':'تمت النهاردة؟'}</button>`;b=`🔥 ${streak(x)} يوم`}
+ if(k=='tasks')a=`<input type="checkbox" data-a="task" ${x.done?'checked':''}>`;
+ if(BAR.includes(k)){a='<button data-a="up">+10%</button>';b=`<progress max="100" value="${x.p||0}"></progress>${x.p||0}%`}
+ return `<div class="card row" data-k="${k}" data-id="${x.id}">${a}<div class="grow"><div class="u ${x.done?'done':''}">${esc(x.v[0])}</div><small>${extra||(k=='review'?x.at:'')}</small> ${b}</div><button data-a="del">حذف</button></div>`}
+function form(k){return `<form class="card row" data-k="${k}">${F[k].map((f,i)=>Array.isArray(f)?`<select aria-label="${f[0]}">${f.slice(1).map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`:f=='@date'?`<input type="date" value="${day()}">`:f[0]=='#'?`<input type="number" step="any" min="0" required placeholder="${f.slice(1)}">`:`<input class="grow" required placeholder="${f}">`).join('')}<button class="main">إضافة</button></form>`}
+function settings(){
+ const c=[['b1','لون الخلفية الأول'],['b2','لون الخلفية التاني'],['card','لون المربعات'],['tx','لون الخط'],['ac','لون الأزرار']];
+ return `<div class="card row">اللغة <select data-s="lang">${Object.entries(LN).map(([v,l])=>`<option class="u" value="${v}" ${v==D.s.lang?'selected':''}>${l}</option>`).join('')}</select></div>
+<div class="card row">خط العرض <input type="number" step="any" data-s="lat" value="${esc(D.s.lat)}"> خط الطول <input type="number" step="any" data-s="lon" value="${esc(D.s.lon)}"></div><div class="card row">🖼️ <input type="file" accept="image/*" id="bg"><button data-a="nobg">✖</button></div>
+<div class="card row">🎆 <select data-s="fx">${['✨','⭐','🌸','❤️','🦋','🎉','⛔'].map(v=>`<option class="u" ${v==D.s.fx?'selected':''}>${v}</option>`).join('')}</select> 🔊 <select data-s="snd"><option class="u" value="1">🔔</option><option class="u" value="0" ${D.s.snd=='0'?'selected':''}>🔕</option></select></div>
+<div class="card">اسمك <input data-s="name" value="${esc(D.s.name)}"></div><div class="card grid">${c.map(([k,l])=>`<label>${l}<br><input type="color" data-s="${k}" value="${D.s[k]}"></label>`).join('')}</div>
+<div class="card row">نوع الخط <select data-s="ff">${[['Tahoma, sans-serif','تاهوما'],['Arial, sans-serif','آريال'],["'Segoe UI', sans-serif",'سيجو'],["'Traditional Arabic', serif",'عربي تقليدي'],["'Times New Roman', serif",'تايمز'],["'Courier New', monospace",'كوريير']].map(([v,l])=>`<option value="${v}" ${v==D.s.ff?'selected':''}>${l}</option>`).join('')}</select> حجم الخط <input type="range" min="14" max="22" data-s="fs" value="${D.s.fs}"></div>
+<div class="card row"><button data-a="reset">رجّعي الألوان الأصلية</button><button data-a="export">حفظ نسخة احتياطية</button><label>استرجاع نسخة: <input type="file" accept=".json" id="imp"></label></div>`}
+function render(){
+ theme();
+ $('nav').innerHTML='<h2>بستاني</h2>'+Object.entries(P).map(([k,l])=>`<button data-p="${k}" class="${k==page?'on':''}">${l}</button>`).join('');
+ let h=`<h1>${P[page]}</h1>`;
+ if(page=='home'){const t=D.tasks.filter(x=>!x.done&&(!x.v[2]||x.v[2]<=day()));
+  h=`<h1>أهلاً <span class="u">${esc(D.s.name)}</span> 👋</h1><p>${new Date().toLocaleDateString(D.s.lang=='ar'?'ar-EG':D.s.lang,{weekday:'long',day:'numeric',month:'long'})}</p><div class="card verse u" dir="rtl">﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾<br><small>[الرعد: 11]</small></div>${plants()}<div class="grid"><div class="card">عادات النهاردة<b class="big">${D.habits.filter(x=>x.days[day()]).length}/${D.habits.length}</b></div><div class="card">فاضل معاك<b class="big">${money().toLocaleString()} جنيه</b></div><div class="card">مهام مستنياكي<b class="big">${t.length}</b></div></div>${t.map(x=>item('tasks',x)).join('')}`}
+ else if(page=='garden')h+=plants();
+ else if(page=='set')h+=settings();
+ else if(page=='pray')h+=pray();
+ else if(page=='azkar')h+=`<div class="card row"><span class="grow">📿</span><button data-a="tsb" class="main u" style="font-size:2rem;min-width:6rem">${D.tsb||0}</button><button data-a="tsb0">↺</button></div>`+azkar();
+ else{if(page=='money')h+=`<div class="card">فاضل معاك<b class="big">${money().toLocaleString()} جنيه</b></div>`;h+=form(page)+(D[page].map(x=>item(page,x)).reverse().join('')||'<p>لسه مفيش حاجة هنا. ضيفي أول واحدة من فوق.</p>')}
+ $('main').innerHTML=h;document.documentElement.lang=D.s.lang;document.documentElement.dir=['ar','ur'].includes(D.s.lang)?'rtl':'ltr';tr(document.body)}
+document.addEventListener('submit',e=>{e.preventDefault();D[e.target.dataset.k].push({id:Date.now(),at:day(),v:[...e.target.querySelectorAll('input,select')].map(i=>i.value),days:{}});save();render()});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-p],[data-a]');if(!el)return;
+ if(el.dataset.p){page=el.dataset.p;return render()}
+ const a=el.dataset.a,row=el.closest('[data-id]'),k=row?.dataset.k,x=k&&D[k].find(i=>i.id==row.dataset.id);
+ if(a=='habit'){const d=day();if(x.days[d]){delete x.days[d];D.points--}else{x.days[d]=1;D.points++}}
+ if(a=='task'){x.done=el.checked;D.points=Math.max(0,D.points+(x.done?1:-1))}
+ if(a=='up'&&(x.p||0)<100){x.p=(x.p||0)+10;D.points++}
+ if(a=='prayed'){const o=D.pr[day()]||(D.pr[day()]={}),i=el.dataset.i;o[i]=!o[i];D.points=Math.max(0,D.points+(o[i]?1:-1))}
+ if(a=='zikr'){const o=D.z[day()]||(D.z[day()]={});o[el.dataset.i]=(o[el.dataset.i]||0)+1}
+ if(a=='tsb')D.tsb=(D.tsb||0)+1;
+ if(a=='tsb0')D.tsb=0;
+ if(a=='nobg')D.s.img='';
+ if(a=='del'){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='متأكدة؟';return tr(el)}D[k]=D[k].filter(i=>i!=x)}
+ if(a=='reset')D.s={...DEF,name:D.s.name};
+ if(a=='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='bostany-backup.json';l.click();return}
+ save();render()});
+document.addEventListener('input',e=>{const k=e.target.dataset.s;if(k){D.s[k]=e.target.value;theme();save();if(k=='lang')render()}});
+document.addEventListener('change',async e=>{if(e.target.id!='imp')return;try{const n=JSON.parse(await e.target.files[0].text());if(!n.s||!Array.isArray(n.habits))throw 0;D=n;D.s={...DEF,...D.s};D.pr=D.pr||{};D.z=D.z||{};Object.keys(F).forEach(k=>D[k]=D[k]||[]);save();render()}catch(_){alert('الملف ده مش نسخة احتياطية سليمة')}});
+render();
+document.addEventListener('change',e=>{if(e.target.id!='bg'||!e.target.files[0])return;const i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);D.s.img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(i.src);save();theme()};i.src=URL.createObjectURL(e.target.files[0])});
+let ac;
+function beep(f){if(D.s.snd!='1')return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.15)}catch(e){}}
+function fly(x,y,txt,dx,dy,ms,cls){const e=document.createElement('span');e.className='fx '+(cls||'');e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);
+ e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(${cls?4:1.6}) rotate(${dx}deg)`,opacity:0}],{duration:ms,easing:'ease-out'}).onfinish=()=>e.remove()}
+function burst(x,y){if(D.s.fx=='⛔')return;fly(x,y,'',0,0,500,'ring');for(let i=0;i<9;i++){const a=i*.7;fly(x,y,D.s.fx,Math.cos(a)*70,Math.sin(a)*70,700)}}
+function party(){if(D.s.fx!='⛔')for(let i=0;i<60;i++)fly(Math.random()*innerWidth,-20,['🎉','⭐','🌸','🎊'][i%4],Math.random()*100-50,innerHeight+40,1500+Math.random()*1500);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f),i*120))}
+const allDone=()=>D.habits.length>0&&D.habits.every(h=>h.days[day()]);
+let was=allDone();
+document.addEventListener('click',e=>{const el=e.target.closest('button,input[type=checkbox]');if(!el){return}
+ const b=el.getBoundingClientRect();burst(e.clientX||b.x+b.width/2,e.clientY||b.y+b.height/2);beep(660);
+ const now=allDone();if(now&&!was)party();was=now},true);
+document.addEventListener('click',()=>{const now=allDone();if(now&&!was)party();was=now});
+</script><script>if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js')</script></body></html>
