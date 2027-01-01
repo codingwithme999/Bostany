@@ -29,6 +29,7 @@ h1{font-size:2.6rem;letter-spacing:.03em;border-bottom:1px solid var(--ac)}.card
 body::before,body::after{position:fixed;pointer-events:none;z-index:-1;font-size:9rem;filter:sepia(.7) drop-shadow(0 0 25px #ffcf7a)}
 body::before{content:'🌺';top:-2rem;left:-1rem;opacity:.55}body::after{content:'🐆';bottom:0;left:1rem;opacity:.3}
 .verse{text-align:center;font-size:1.4rem;line-height:2}
+.chk{width:1.8rem;height:1.8rem;accent-color:var(--ac);cursor:pointer}.done::after{content:' ✅';display:inline-block}
 </style></head><body>
 <nav></nav><main></main>
 <script>
@@ -73,8 +74,8 @@ function item(k,x){
  const extra=x.v.slice(1).filter(Boolean).map(esc).join(' · ');
  let a='',b='';
  if(k=='habits'){const on=x.days[day()];a=`<button data-a="habit" class="${on?'on':''}">${on?'✔ تمت':'تمت النهاردة؟'}</button>`;b=`🔥 ${streak(x)} يوم`}
- if(k=='tasks')a=`<input type="checkbox" data-a="task" ${x.done?'checked':''}>`;
- if(BAR.includes(k)){a='<button data-a="up">+10%</button>';b=`<progress max="100" value="${x.p||0}"></progress>${x.p||0}%`}
+  if(BAR.includes(k)){a='<button data-a="up">+10%</button>';b=`<progress max="100" value="${x.done?100:x.p||0}"></progress>${x.done?100:x.p||0}%`;if(x.done)a=''}
+ if(['tasks','media',...BAR].includes(k))a=`<input type="checkbox" class="chk" aria-label="✔" data-a="task" ${x.done?'checked':''}>`+a;
  return `<div class="card row" data-k="${k}" data-id="${x.id}">${a}<div class="grow"><div class="u ${x.done?'done':''}">${esc(x.v[0])}</div><small>${extra||(k=='review'?x.at:'')}</small> ${b}</div><button data-a="del">حذف</button></div>`}
 function form(k){return `<form class="card row" data-k="${k}">${F[k].map((f,i)=>Array.isArray(f)?`<select aria-label="${f[0]}">${f.slice(1).map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`:f=='@date'?`<input type="date" value="${day()}">`:f[0]=='#'?`<input type="number" step="any" min="0" required placeholder="${f.slice(1)}">`:`<input class="grow" required placeholder="${f}">`).join('')}<button class="main">إضافة</button></form>`}
 function settings(){
@@ -89,8 +90,8 @@ function render(){
  theme();
  $('nav').innerHTML='<h2>بستاني</h2>'+Object.entries(P).map(([k,l])=>`<button data-p="${k}" class="${k==page?'on':''}">${l}</button>`).join('');
  let h=`<h1>${P[page]}</h1>`;
- if(page=='home'){const t=D.tasks.filter(x=>!x.done&&(!x.v[2]||x.v[2]<=day()));
-  h=`<h1>أهلاً <span class="u">${esc(D.s.name)}</span> 👋</h1><p>${new Date().toLocaleDateString(D.s.lang=='ar'?'ar-EG':D.s.lang,{weekday:'long',day:'numeric',month:'long'})}</p><div class="card verse u" dir="rtl">«إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ»<br><small>[الرعد: 11]</small></div>${plants()}<div class="grid"><div class="card">عادات النهاردة<b class="big">${D.habits.filter(x=>x.days[day()]).length}/${D.habits.length}</b></div><div class="card">فاضل معاك<b class="big">${money().toLocaleString()} جنيه</b></div><div class="card">مهام مستنياكي<b class="big">${t.length}</b></div></div>${t.map(x=>item('tasks',x)).join('')}`}
+ if(page=='home'){const t=D.tasks.filter(x=>(x.done?x.dn==day():!x.v[2]||x.v[2]<=day()));
+  h=`<h1>أهلاً <span class="u">${esc(D.s.name)}</span> 👋</h1><p>${new Date().toLocaleDateString(D.s.lang=='ar'?'ar-EG':D.s.lang,{weekday:'long',day:'numeric',month:'long'})}</p><div class="card verse u" dir="rtl">«إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ»<br><small>[الرعد: 11]</small></div>${plants()}<div class="grid"><div class="card">عادات النهاردة<b class="big">${D.habits.filter(x=>x.days[day()]).length}/${D.habits.length}</b></div><div class="card">فاضل معاك<b class="big">${money().toLocaleString()} جنيه</b></div><div class="card">مهام مستنياكي<b class="big">${t.filter(x=>!x.done).length}</b></div></div>${t.map(x=>item('tasks',x)).join('')}`}
  else if(page=='garden')h+=plants()+'<h2>النقط جاية منين</h2>'+D.log.slice().reverse().map(l=>`<div class="card row"><span class="grow ${l.pr?'':'u'}">${esc(l.n)}</span><small>${l.at}</small><b>+1</b></div>`).join('');
  else if(page=='set')h+=settings();
  else if(page=='pray')h+=pray();
@@ -103,7 +104,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.p){page=el.dataset.p;return render()}
  const a=el.dataset.a,row=el.closest('[data-id]'),k=row?.dataset.k,x=k&&D[k].find(i=>i.id==row.dataset.id);
  if(a=='habit'){const d=day();if(x.days[d]){delete x.days[d];pt('h'+x.id+d)}else{x.days[d]=1;pt('h'+x.id+d,x.v[0])}}
- if(a=='task'){x.done=el.checked;pt('t'+x.id,x.done&&x.v[0])}
+ if(a=='task'){x.done=el.checked;x.dn=day();pt('t'+x.id,x.done&&x.v[0])}
  if(a=='up'&&(x.p||0)<100){x.p=(x.p||0)+10;pt('u'+x.id+x.p,x.v[0])}
  if(a=='prayed'){const o=D.pr[day()]||(D.pr[day()]={}),i=el.dataset.i;o[i]=!o[i];pt('p'+day()+i,o[i]&&PN[i],1)}
  if(a=='zikr'){const o=D.z[day()]||(D.z[day()]={});o[el.dataset.i]=(o[el.dataset.i]||0)+1}
