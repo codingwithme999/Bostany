@@ -30,6 +30,10 @@ body::before,body::after{position:fixed;pointer-events:none;z-index:-1;font-size
 body::before{content:'🌺';top:-2rem;left:-1rem;opacity:.55}body::after{content:'🐆';bottom:0;left:1rem;opacity:.3}
 .verse{text-align:center;font-size:1.4rem;line-height:2}
 .chk{width:1.8rem;height:1.8rem;accent-color:var(--ac);cursor:pointer}.done::after{content:' ✅';display:inline-block}
+body{display:block}nav{width:auto;display:flex;gap:.4rem;overflow-x:auto;position:sticky;top:0;z-index:5;background-color:#000e}
+nav h2{display:none}nav button{width:auto;white-space:nowrap;flex:none}main{margin:auto}
+body::before{top:auto;left:auto;bottom:0;right:0}
+.ck{white-space:nowrap;cursor:pointer}
 </style></head><body>
 <nav></nav><main></main>
 <script>
@@ -55,8 +59,9 @@ function pray(){const o=D.pr[day()]||{};return times().map((t,i)=>`<div class="c
 const Z=[['الصباح',[['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',1],['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',1],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100]]],
 ['المساء',[['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',1],['اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',1],['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]]],
 ['بعد الصلاة',[['أَسْتَغْفِرُ اللَّهَ',3],['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',33]]]];
-function mine(){const o=D.z[day()]||{};return '<h2>➕</h2><form class="card row" data-z="1"><input class="grow" required placeholder="الذكر"><input type="number" min="1" value="33" required placeholder="العدد"><button class="main">إضافة</button></form>'+D.cz.map(z=>{const i='c'+z.id,c=Math.min(o[i]||0,z.n);return `<div class="card row"><div class="grow u">${esc(z.t)}</div><button data-a="zikr" data-i="${i}" class="${c==z.n?'on':''}">${c} / ${z.n}</button><button data-a="delz" data-i="${z.id}">✖</button></div>`}).join('')}
-function azkar(){const o=D.z[day()]||{};return Z.map(([t,l],g)=>`<h2>${t}</h2>`+l.map(([z,n],j)=>{const i=g+'-'+j,c=Math.min(o[i]||0,n);return `<div class="card row"><div class="grow u">${z}</div><button data-a="zikr" data-i="${i}" class="${c==n?'on':''}">${c} / ${n}</button></div>`}).join('')).join('')}
+function zc(i,n,c){return `<label class="ck"><input type="checkbox" class="chk" data-a="zall" data-i="${i}" data-n="${n}" ${c>=n?'checked':''}> <span>تمت</span></label>`}
+function mine(){const o=D.z[day()]||{};return '<h2>➕</h2><form class="card row" data-z="1"><input class="grow" required placeholder="الذكر"><input type="number" min="1" value="33" required placeholder="العدد"><button class="main">إضافة</button></form>'+D.cz.map(z=>{const i='c'+z.id,c=Math.min(o[i]||0,z.n);return `<div class="card row">${zc(i,z.n,c)}<div class="grow u">${esc(z.t)}</div><button data-a="zikr" data-i="${i}" class="${c==z.n?'on':''}">${c} / ${z.n}</button><button data-a="delz" data-i="${z.id}">✖</button></div>`}).join('')}
+function azkar(){const o=D.z[day()]||{};return Z.map(([t,l],g)=>`<h2>${t}</h2>`+l.map(([z,n],j)=>{const i=g+'-'+j,c=Math.min(o[i]||0,n);return `<div class="card row">${zc(i,n,c)}<div class="grow u">${z}</div><button data-a="zikr" data-i="${i}" class="${c==n?'on':''}">${c} / ${n}</button></div>`}).join('')).join('')}
 if(!D.s.th)for(const k of ['b1','b2','card','tx','ac','ff','th'])D.s[k]=DEF[k];D.s={...DEF,...D.s};D.pr=D.pr||{};D.z=D.z||{};
 D.cz=D.cz||[];D.log=D.log||[];
 const PN=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
@@ -73,10 +78,10 @@ function plants(){const n=Math.floor(D.points/3);return `<div class="garden">${'
 function item(k,x){
  const extra=x.v.slice(1).filter(Boolean).map(esc).join(' · ');
  let a='',b='';
- if(k=='habits'){const on=x.days[day()];a=`<button data-a="habit" class="${on?'on':''}">${on?'✔ تمت':'تمت النهاردة؟'}</button>`;b=`🔥 ${streak(x)} يوم`}
+ if(k=='habits'){const on=x.days[day()];a=`<label class="ck"><input type="checkbox" class="chk" data-a="habit" ${on?'checked':''}> <span>تمت</span></label>`;b=`🔥 ${streak(x)} يوم`}
   if(BAR.includes(k)){a='<button data-a="up">+10%</button>';b=`<progress max="100" value="${x.done?100:x.p||0}"></progress>${x.done?100:x.p||0}%`;if(x.done)a=''}
- if(['tasks','media',...BAR].includes(k))a=`<input type="checkbox" class="chk" aria-label="✔" data-a="task" ${x.done?'checked':''}>`+a;
- return `<div class="card row" data-k="${k}" data-id="${x.id}">${a}<div class="grow"><div class="u ${x.done?'done':''}">${esc(x.v[0])}</div><small>${extra||(k=='review'?x.at:'')}</small> ${b}</div><button data-a="del">حذف</button></div>`}
+ if(['tasks','media',...BAR].includes(k))a=`<label class="ck"><input type="checkbox" class="chk" data-a="task" ${x.done?'checked':''}> <span>تمت</span></label>`+a;
+ return `<div class="card row" data-k="${k}" data-id="${x.id}">${a}<div class="grow"><div class="u ${x.done||(k=='habits'&&x.days[day()])?'done':''}">${esc(x.v[0])}</div><small>${extra||(k=='review'?x.at:'')}</small> ${b}</div><button data-a="del">حذف</button></div>`}
 function form(k){return `<form class="card row" data-k="${k}">${F[k].map((f,i)=>Array.isArray(f)?`<select aria-label="${f[0]}">${f.slice(1).map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`:f=='@date'?`<input type="date" value="${day()}">`:f[0]=='#'?`<input type="number" step="any" min="0" required placeholder="${f.slice(1)}">`:`<input class="grow" required placeholder="${f}">`).join('')}<button class="main">إضافة</button></form>`}
 function settings(){
  const c=[['b1','لون الخلفية الأول'],['b2','لون الخلفية التاني'],['card','لون المربعات'],['tx','لون الخط'],['ac','لون الأزرار']];
@@ -111,6 +116,7 @@ document.addEventListener('click',e=>{
  if(a=='tsb')D.tsb=(D.tsb||0)+1;
  if(a=='tsb0')D.tsb=0;
  if(a=='nobg')D.s.img='';
+ if(a=='zall'){const o=D.z[day()]||(D.z[day()]={});o[el.dataset.i]=el.checked?+el.dataset.n:0}
  if(a=='delz')D.cz=D.cz.filter(z=>z.id!=el.dataset.i);
  if(a=='del'){if(!el.dataset.sure){el.dataset.sure=1;el.textContent='متأكدة؟';return tr(el)}D[k]=D[k].filter(i=>i!=x)}
  if(a=='reset')D.s={...DEF,name:D.s.name};
