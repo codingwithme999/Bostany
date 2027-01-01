@@ -97,7 +97,7 @@ function render(){
  let h=`<h1>${P[page]}</h1>`;
  if(page=='home'){const t=D.tasks.filter(x=>(x.done?x.dn==day():!x.v[2]||x.v[2]<=day()));
   h=`<h1>أهلاً <span class="u">${esc(D.s.name)}</span> 👋</h1><p>${new Date().toLocaleDateString(D.s.lang=='ar'?'ar-EG':D.s.lang,{weekday:'long',day:'numeric',month:'long'})}</p><div class="card verse u" dir="rtl">«إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ»<br><small>[الرعد: 11]</small></div>${plants()}<div class="grid"><div class="card">عادات النهاردة<b class="big">${D.habits.filter(x=>x.days[day()]).length}/${D.habits.length}</b></div><div class="card">فاضل معاك<b class="big">${money().toLocaleString()} جنيه</b></div><div class="card">مهام مستنياكي<b class="big">${t.filter(x=>!x.done).length}</b></div></div>${t.map(x=>item('tasks',x)).join('')}`}
- else if(page=='garden')h+=plants()+'<h2>النقط جاية منين</h2>'+D.log.slice().reverse().map(l=>`<div class="card row"><span class="grow ${l.pr?'':'u'}">${esc(l.n)}</span><small>${l.at}</small><b>+1</b></div>`).join('');
+ else if(page=='garden')h+=plants()+'<h2>النقط جاية منين</h2>'+D.log.slice().reverse().map(l=>`<div class="card row"><span class="grow ${l.pr?'':'u'}">${esc(l.n)}</span><small>${new Date(l.at+'T12:00').toLocaleDateString(D.s.lang=='ar'?'ar-EG':D.s.lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small><b>+1</b></div>`).join('');
  else if(page=='set')h+=settings();
  else if(page=='pray')h+=pray();
  else if(page=='azkar')h+=`<div class="card row"><span class="grow">📿</span><button data-a="tsb" class="main u" style="font-size:2rem;min-width:6rem">${D.tsb||0}</button><button data-a="tsb0">↺</button></div>`+azkar()+mine();
